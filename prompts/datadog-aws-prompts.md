@@ -35,3 +35,33 @@ Build me a dashboard to monitor service health. First, search some services that
 
 ## Prompt 3: Add Network monitoring
 In the control panel, add a Network Monitor and choose the approach that best suits a small application with low traffic.
+
+## Prompt 4: Review and Remove Credentials
+~~~markdown
+Review the entire project and identify any sensitive information that should not be committed to source control.
+
+This includes, but is not limited to:
+
+API keys
+Access tokens
+Client secrets
+Passwords
+Private keys and certificates
+Connection strings
+Environment-specific credentials
+Hardcoded usernames or endpoints that should be configurable
+
+For each finding:
+
+Remove or replace the sensitive value with a safe placeholder.
+Move the value to an appropriate configuration mechanism (e.g., environment variables, .env, secret manager, or configuration file) where applicable.
+Update the code and documentation to reference the new configuration.
+Ensure all sensitive files are excluded from version control (e.g., update .gitignore if needed).
+
+Finally, generate a Security Review Summary listing:
+
+Files modified
+Credentials removed or sanitized (without revealing their values)
+New configuration parameters required
+Any remaining security recommendations before pushing the project to a public or shared repository.
+~~~

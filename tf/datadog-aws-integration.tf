@@ -1,3 +1,5 @@
+data "aws_caller_identity" "current" {}
+
 data "aws_iam_policy_document" "datadog_aws_integration_assume_role" {
   statement {
     actions = ["sts:AssumeRole"]
@@ -79,7 +81,7 @@ resource "aws_iam_role_policy_attachment" "datadog_aws_integration_security_audi
 
 resource "datadog_integration_aws_account" "datadog_integration" {
   account_tags   = []
-  aws_account_id = "202982075698"
+  aws_account_id = data.aws_caller_identity.current.account_id
   aws_partition  = "aws"
   aws_regions {
     include_only = ["eu-west-1"]
