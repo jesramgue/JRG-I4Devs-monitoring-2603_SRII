@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "code_bucket" {
-  bucket = "lti-project-code-bucket"
+  bucket = "lti-project-code-bucket-202982075698"
   acl    = "private"
 }
 
